@@ -24,7 +24,7 @@ public class OrderController {
 
     private final PizzaOrderService pizzaOrderService;
 
-    @PostMapping(value = "/orders")
+    @PostMapping("/orders")
     public ResponseEntity<CommonResponse<OrderResponse>> save(@RequestBody @NotEmpty List<@Valid OrderRequest> orderRequests) {
 
         PizzaOrder savedOrder = pizzaOrderService.createOrder(orderRequests);
@@ -36,21 +36,21 @@ public class OrderController {
                 orderResponse));
     }
 
-    @PostMapping(value = "/orders/{code}/start")
+    @PostMapping( "/orders/{code}/start")
     public ResponseEntity<CommonResponse<OrderResponse>> start(@PathVariable @NotBlank String code) {
         PizzaOrder order = pizzaOrderService.startOrder(code);
         OrderResponse response = OrderResponse.from(order);
         return ResponseEntity.ok(new CommonResponse<>(0,"order started",response));
     }
 
-    @PostMapping(value = "/orders/{code}/complete")
+    @PostMapping("/orders/{code}/complete")
     public ResponseEntity<CommonResponse<OrderResponse>> completeOrder(@PathVariable @NotBlank String code) {
         PizzaOrder order = pizzaOrderService.completeOrder(code);
         OrderResponse orderResponse = OrderResponse.from(order);
         return ResponseEntity.ok(new CommonResponse<>(0,"order completed",orderResponse));
     }
 
-    @GetMapping(value = "/orders/{code}")
+    @GetMapping("/orders/{code}")
     public ResponseEntity<CommonResponse<OrderResponse>> getOrderStatus(@PathVariable("code") @NotBlank String code) {
         PizzaOrder pizzaOrder = pizzaOrderService.findPizzaByCode(code);
 
@@ -58,7 +58,7 @@ public class OrderController {
         return ResponseEntity.ok(new CommonResponse<>(0,"order status",orderResponse));
     }
 
-    @GetMapping(value = "/orders")
+    @GetMapping("/orders")
     public ResponseEntity<CommonResponse<List<OrderResponse>>> getPizzaOrders(@RequestParam("status") final OrderStatus status ) {
         List<PizzaOrder> pizzaOrders = pizzaOrderService.findPizzaOrderByStatus(status, PageRequest.of(0,10));
         List<OrderResponse> orderResponses = pizzaOrders.stream()
@@ -67,7 +67,7 @@ public class OrderController {
 
         return ResponseEntity.ok(new CommonResponse<>(0,"orders",orderResponses));
     }
-    @GetMapping(value = "/orders/next")
+    @GetMapping("/orders/next")
     public ResponseEntity<CommonResponse<OrderResponse>> getNextOrder() {
         PizzaOrder pizzaOrder = pizzaOrderService.findReceivedPizzaOrder(PageRequest.of(0,1)).getFirst();
         OrderResponse orderResponse = OrderResponse.from(pizzaOrder);
