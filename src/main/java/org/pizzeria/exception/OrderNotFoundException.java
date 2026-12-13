@@ -1,10 +1,10 @@
 package org.pizzeria.exception;
 
-import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
-public class OrderNotFoundException extends Throwable {
+public class OrderNotFoundException extends RuntimeException {
 
-    private final String message;
+    public OrderNotFoundException(String message) {
+        super(message);
+    }
 
 }

@@ -1,3 +1,6 @@
 package org.pizzeria.dto;
 
-public record OrderRequest(String pizzaType, int quantity) { }
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+public record OrderRequest(@NotBlank String pizzaType, @Min(1) int quantity) { }

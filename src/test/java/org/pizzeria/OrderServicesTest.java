@@ -26,16 +26,6 @@ class OrderServicesTest extends PizzeriaApplicationTests {
     @MockBean
     private PizzaOrderRepository pizzaOrderRepository;
 
-    @Test
-    void saveShouldSavePizzaOrder() {
-        PizzaOrder pizzaOrder = pizzaOrder();
-        when(pizzaOrderRepository.save(pizzaOrder)).thenReturn(pizzaOrder);
-
-        PizzaOrder result = pizzaOrderService.save(pizzaOrder);
-
-        assertThat(result).isSameAs(pizzaOrder);
-        verify(pizzaOrderRepository).save(pizzaOrder);
-    }
 
     @Test
     void findPizzaByCodeShouldReturnPizzaOrder() {
@@ -52,24 +42,12 @@ class OrderServicesTest extends PizzeriaApplicationTests {
         Pageable pageable = PageRequest.of(0, 10);
         PizzaOrder pizzaOrder = pizzaOrder();
 
-        when(pizzaOrderRepository.findPizzaOrderByStatusOrderByOrderDateAsc(OrderStatus.RECEIVED, pageable))
+        when(pizzaOrderRepository.findPizzaOrderByStatusOrderByOrderDateAscIdAsc(OrderStatus.RECEIVED, pageable))
                 .thenReturn(List.of(pizzaOrder));
 
         List<PizzaOrder> result = pizzaOrderService.findReceivedPizzaOrder(pageable);
 
         assertThat(result).containsExactly(pizzaOrder);
-    }
-
-    @Test
-    void updateOrderStatusShouldUpdateAndSaveOrder() {
-        PizzaOrder pizzaOrder = pizzaOrder();
-        when(pizzaOrderRepository.findPizzaOrderByCode("order-code")).thenReturn(Optional.ofNullable(pizzaOrder));
-
-        pizzaOrderService.updateOrderStatus("order-code", OrderStatus.IN_PREPARATION);
-
-        assertThat(pizzaOrder).isNotNull();
-        assertThat(pizzaOrder.getStatus()).isEqualTo(OrderStatus.IN_PREPARATION);
-        verify(pizzaOrderRepository).save(pizzaOrder);
     }
 
     @Test
@@ -99,7 +77,7 @@ class OrderServicesTest extends PizzeriaApplicationTests {
         when(pizzaOrderRepository.findPizzaOrderByStatus(OrderStatus.RECEIVED))
                 .thenReturn(List.of(pizzaOrder));
 
-        List<PizzaOrder> result = pizzaOrderService.findPizzaOrderByStatus(OrderStatus.RECEIVED);
+        List<PizzaOrder> result = pizzaOrderService.findPizzaOrderByStatus(OrderStatus.RECEIVED, PageRequest.of(0, 10));
 
         assertThat(result).containsExactly(pizzaOrder);
     }

@@ -7,8 +7,8 @@ import org.pizzeria.enums.OrderStatus;
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Builder
 @Entity
-@Builder(toBuilder = true)
 @Setter
 @Getter
 @NoArgsConstructor
@@ -17,7 +17,9 @@ public class PizzaOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column
+    @Version
+    private Long version;
+    @Column(nullable = false, unique = true)
     private String code;
     @Column
     @Enumerated(EnumType.STRING)
@@ -25,7 +27,12 @@ public class PizzaOrder {
     @Column
     private LocalDateTime orderDate;
 
-    @OneToMany(mappedBy = "pizzaOrder", cascade = CascadeType.ALL, orphanRemoval = true)
+   @OneToMany(mappedBy = "pizzaOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems;
+
+    public void addItem(OrderItem item) {
+        orderItems.add(item);
+        item.setPizzaOrder(this);
+    }
 
 }

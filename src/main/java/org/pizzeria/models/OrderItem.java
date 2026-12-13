@@ -5,6 +5,7 @@ import lombok.*;
 
 @Entity
 @Builder
+@Setter
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor

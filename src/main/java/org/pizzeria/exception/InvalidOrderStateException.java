@@ -1,8 +1,7 @@
 package org.pizzeria.exception;
 
-import lombok.RequiredArgsConstructor;
-
-@RequiredArgsConstructor
-public class InvalidOrderStateException extends Throwable {
-    private final String message;
+public class InvalidOrderStateException extends RuntimeException {
+    public InvalidOrderStateException(String message) {
+        super(message);
+    }
 }
