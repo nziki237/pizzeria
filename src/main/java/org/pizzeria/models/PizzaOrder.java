@@ -5,6 +5,7 @@ import lombok.*;
 import org.pizzeria.enums.OrderStatus;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Builder
@@ -16,8 +17,10 @@ import java.util.List;
 public class PizzaOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
     private Long id;
     @Version
+    @Setter(AccessLevel.NONE)
     private Long version;
     @Column(nullable = false, unique = true)
     private String code;
@@ -27,8 +30,9 @@ public class PizzaOrder {
     @Column
     private LocalDateTime orderDate;
 
+    @Builder.Default
    @OneToMany(mappedBy = "pizzaOrder", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrderItem> orderItems;
+    private List<OrderItem> orderItems = new ArrayList<>();
 
     public void addItem(OrderItem item) {
         orderItems.add(item);

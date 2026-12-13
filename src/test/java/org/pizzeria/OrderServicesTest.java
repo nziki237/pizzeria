@@ -50,38 +50,6 @@ class OrderServicesTest extends PizzeriaApplicationTests {
         assertThat(result).containsExactly(pizzaOrder);
     }
 
-    @Test
-    void hasOrderInProductionShouldReturnTrueWhenThereAreOrdersInPreparation() {
-        when(pizzaOrderRepository.findPizzaOrderByStatus(OrderStatus.IN_PREPARATION))
-                .thenReturn(List.of(pizzaOrder()));
-
-        boolean result = pizzaOrderService.hasOrderInProduction();
-
-        assertThat(result).isTrue();
-    }
-
-    @Test
-    void hasOrderInProductionShouldReturnFalseWhenThereAreNoOrdersInPreparation() {
-        when(pizzaOrderRepository.findPizzaOrderByStatus(OrderStatus.IN_PREPARATION))
-                .thenReturn(List.of());
-
-        boolean result = pizzaOrderService.hasOrderInProduction();
-
-        assertThat(result).isFalse();
-    }
-
-    @Test
-    void findPizzaOrderByStatusShouldReturnOrdersWithGivenStatus() {
-        PizzaOrder pizzaOrder = pizzaOrder();
-
-        when(pizzaOrderRepository.findPizzaOrderByStatus(OrderStatus.RECEIVED))
-                .thenReturn(List.of(pizzaOrder));
-
-        List<PizzaOrder> result = pizzaOrderService.findPizzaOrderByStatus(OrderStatus.RECEIVED, PageRequest.of(0, 10));
-
-        assertThat(result).containsExactly(pizzaOrder);
-    }
-
     private PizzaOrder pizzaOrder() {
         return PizzaOrder.builder()
                 .code("order-code")

@@ -16,7 +16,5 @@ public interface PizzaOrderRepository extends JpaRepository<PizzaOrder, Long> {
 
     List<PizzaOrder> findPizzaOrderByStatusOrderByOrderDateAscIdAsc(OrderStatus status, Pageable pageable);
 
-    List<PizzaOrder> findPizzaOrderByStatus(OrderStatus status);
-
     boolean existsByStatus(OrderStatus status);
 }

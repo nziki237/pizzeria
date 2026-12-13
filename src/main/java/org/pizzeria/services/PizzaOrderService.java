@@ -46,7 +46,7 @@ public class PizzaOrderService {
     public List<PizzaOrder> findReceivedPizzaOrder(Pageable pageable) {
         List<PizzaOrder> pizzaOrders = pizzaOrderRepository.findPizzaOrderByStatusOrderByOrderDateAscIdAsc(OrderStatus.RECEIVED, pageable);
         if(pizzaOrders.isEmpty()){
-            throw new OrderNotFoundException("PizzaOrder not found");
+            throw new OrderNotFoundException("No orders in the queue");
         }
         return pizzaOrders;
     }
