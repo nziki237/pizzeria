@@ -1,4 +1,4 @@
-package org.pizzeria.controllers;
+package org.pizzeria.controller;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

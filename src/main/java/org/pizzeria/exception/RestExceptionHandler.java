@@ -1,5 +1,6 @@
 package org.pizzeria.exception;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 import org.pizzeria.dto.CommonResponse;
