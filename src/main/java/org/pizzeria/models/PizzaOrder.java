@@ -31,7 +31,7 @@ public class PizzaOrder {
     private LocalDateTime orderDate;
 
     @Builder.Default
-   @OneToMany(mappedBy = "pizzaOrder", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "pizzaOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems = new ArrayList<>();
 
     public void addItem(OrderItem item) {
